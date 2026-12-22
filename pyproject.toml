@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "figgo-routing"
+version = "1.0.0"
+requires-python = ">=3.10"
+description = "Plan coordinate-based pickup and delivery routes with Figgo Routing."
+license = "MIT"
+readme = "README.md"
+[project.urls]
+Homepage = "https://routing.figgoapp.com/developers.html"
+Repository = "https://github.com/jhh111/figgo-routing-sdk"
+[tool.setuptools]
+py-modules = ["figgo_routing"]
