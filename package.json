@@ -1,0 +1,7 @@
+{
+  "name":"figgo-routing","version":"1.0.0","type":"module","description":"Plan pickup and delivery routes from coordinates using Figgo Routing for Node.js.",
+  "files":["figgo.mjs","figgo.d.ts","figgo.d.mts","sample.json"],
+  "types":"./figgo.d.mts","main":"./figgo.mjs","exports":{".":{"types":"./figgo.d.mts","import":"./figgo.mjs"}},
+  "engines":{"node":">=22"},"license":"MIT","homepage":"https://routing.figgoapp.com/developers.html",
+  "repository":{"type":"git","url":"git+https://github.com/jhh111/figgo-routing-sdk.git"}
+}

@@ -1,0 +1,39 @@
+{
+  "info": {
+    "name": "Figgo Routing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Optimize sample (2 credits)",
+      "request": {
+        "method": "POST",
+        "url": "https://routing.figgoapp.com/api/routing/v1/optimize",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{FIGGO_KEY}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "postman-sample-1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"drivers\": [\n    {\n      \"id\": \"A\",\n      \"start\": {\n        \"lat\": 19.05,\n        \"lng\": -98.2\n      }\n    },\n    {\n      \"id\": \"B\",\n      \"start\": {\n        \"lat\": 19.04,\n        \"lng\": -98.21\n      }\n    }\n  ],\n  \"orders\": [\n    {\n      \"id\": \"101\",\n      \"pickup\": {\n        \"lat\": 19.05,\n        \"lng\": -98.2\n      },\n      \"delivery\": {\n        \"lat\": 19.06,\n        \"lng\": -98.19\n      }\n    },\n    {\n      \"id\": \"102\",\n      \"delivery\": {\n        \"lat\": 19.03,\n        \"lng\": -98.22\n      }\n    }\n  ]\n}\n"
+        }
+      }
+    }
+  ]
+}

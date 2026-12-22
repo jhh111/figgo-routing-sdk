@@ -1,0 +1,83 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "preview_routes",
+    "arguments": {
+      "depots": [
+        {
+          "lat": 19.05,
+          "lng": -98.2
+        },
+        {
+          "lat": 19.04,
+          "lng": -98.21
+        }
+      ],
+      "firstPercent": 60,
+      "stops": [
+        {
+          "delivery": {
+            "lat": 19.08,
+            "lng": -98.175
+          }
+        },
+        {
+          "delivery": {
+            "lat": 19.023,
+            "lng": -98.23
+          }
+        },
+        {
+          "delivery": {
+            "lat": 19.055,
+            "lng": -98.185
+          }
+        },
+        {
+          "delivery": {
+            "lat": 19.034,
+            "lng": -98.212
+          }
+        },
+        {
+          "delivery": {
+            "lat": 19.066,
+            "lng": -98.15
+          }
+        },
+        {
+          "delivery": {
+            "lat": 19.01,
+            "lng": -98.226
+          }
+        },
+        {
+          "delivery": {
+            "lat": 19.055,
+            "lng": -98.167
+          }
+        },
+        {
+          "delivery": {
+            "lat": 19.035,
+            "lng": -98.251
+          }
+        },
+        {
+          "delivery": {
+            "lat": 19.075,
+            "lng": -98.19
+          }
+        },
+        {
+          "delivery": {
+            "lat": 19.069,
+            "lng": -98.164
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "Figgo Routing - 60/40 preview",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "970afc1f-4828-4946-8bb1-81896cdde023",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://routing.figgoapp.com/mcp",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json, text/event-stream"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"preview_routes\", \"arguments\": {\"depots\": [{\"lat\": 19.05, \"lng\": -98.2}, {\"lat\": 19.04, \"lng\": -98.21}], \"firstPercent\": 60, \"stops\": [{\"delivery\": {\"lat\": 19.08, \"lng\": -98.175}}, {\"delivery\": {\"lat\": 19.023, \"lng\": -98.23}}, {\"delivery\": {\"lat\": 19.055, \"lng\": -98.185}}, {\"delivery\": {\"lat\": 19.034, \"lng\": -98.212}}, {\"delivery\": {\"lat\": 19.066, \"lng\": -98.15}}, {\"delivery\": {\"lat\": 19.01, \"lng\": -98.226}}, {\"delivery\": {\"lat\": 19.055, \"lng\": -98.167}}, {\"delivery\": {\"lat\": 19.035, \"lng\": -98.251}}, {\"delivery\": {\"lat\": 19.075, \"lng\": -98.19}}, {\"delivery\": {\"lat\": 19.069, \"lng\": -98.164}}]}}}",
+        "options": {}
+      },
+      "id": "c803f571-b31a-45fc-945c-7a3fab7d5462",
+      "name": "Preview",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
