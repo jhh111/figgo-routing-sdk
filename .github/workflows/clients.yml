@@ -1,0 +1,28 @@
+name: Client parity
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '12 15 * * 1'
+permissions:
+  contents: read
+jobs:
+  clients:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - run: node verify.mjs && python3 -B verify.py
+      - name: Compare with published packages
+        run: |
+          set -eo pipefail
+          v=$(node -p "require('./package.json').version")
+          base=https://routing.figgoapp.com
+          curl -fsS "$base/openapi.json" | jq -e --arg v "$v" '.info.version==$v'
+          curl -fsS "$base/kit/figgo-routing-$v.tgz" | tar -xzOf - package/figgo.mjs | cmp - figgo.mjs
+          curl -fsS "$base/kit/figgo_routing-$v-py3-none-any.whl" -o "$RUNNER_TEMP/client.zip"
+          unzip -p "$RUNNER_TEMP/client.zip" figgo_routing.py | cmp - figgo_routing.py

@@ -1,13 +1,35 @@
 # Figgo Routing SDK
 
-Split orders across drivers, sequence pickups before deliveries and replan from coordinates. No map key required. Straight-line estimates exclude roads, traffic and driving directions. Check constraints and results before dispatch.
+Split orders across drivers, sequence pickups before deliveries and replan from coordinates. No map key required. Coordinates give straight-line estimates. Supply your own directed distances and times for street costs. SDK 1.4.0 compresses larger requests and can reuse unchanged road data. Check constraints and results before dispatch.
 
 [Try 10 fictional orders without a key](https://routing.figgoapp.com/?src=github&split=60#playground) · [Get a key](https://routing.figgoapp.com/?src=github#account) · [API contract](https://routing.figgoapp.com/openapi.json) · [Guía en español](https://routing.figgoapp.com/guide.md)
+
+## Validate before spending credits
+
+Use the installations below. Node 1.0.0 ignores the options argument and can spend credits. Replace it before using quotes. Verify the installed version before making a request. Test only with fictional or properly de-identified data.
+
+En Node 1.0.0 la opción de cotizar se ignora y puede consumir créditos. Instala la versión indicada antes de validar. Las cotizaciones no entregan rutas. Un cálculo nuevo de ejemplo sí consume un crédito.
+
+~~~js
+import { optimize } from 'figgo-routing';
+const check = await optimize(plan, requestId, process.env.FIGGO_KEY, {mode:'quote'});
+if (check.debited !== 0 || !check.quote?.feasible || check.quote.action !== 'run')
+  throw new Error('Review the quote before continuing');
+~~~
+
+~~~python
+from figgo_routing import optimize
+check = optimize(plan, request_id, mode='quote')
+if check['debited'] != 0 or not check['quote']['feasible'] or check['quote']['action'] != 'run':
+    raise ValueError('Review the quote before continuing')
+~~~
+
+The examples below run an actual calculation. Each new success uses one credit.
 
 ## Node.js 22+ and TypeScript
 
 ~~~sh
-npm install https://routing.figgoapp.com/kit/figgo-routing-1.0.0.tgz
+npm install https://routing.figgoapp.com/kit/figgo-routing-1.4.0.tgz
 ~~~
 
 ~~~js
@@ -22,7 +44,7 @@ console.log(result.feasible, result.routes);
 ## Python 3.10+
 
 ~~~sh
-python -m pip install https://routing.figgoapp.com/kit/figgo_routing-1.0.0-py3-none-any.whl
+python -m pip install https://routing.figgoapp.com/kit/figgo_routing-1.4.0-py3-none-any.whl
 ~~~
 
 ~~~python
